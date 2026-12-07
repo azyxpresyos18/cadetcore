@@ -35,14 +35,14 @@ class CadetPortalController extends Controller
     public function merits(Request $r)
     {
         $s = Scope::for($r->user());
-        $entries = MeritDemeritEntry::with('loggedBy.cadet')->where('enrollment_id', $s->enrollment?->enrollment_id)
+        $entries = MeritDemeritEntry::with(['loggedBy.cadet', 'session'])->where('enrollment_id', $s->enrollment?->enrollment_id)
             ->orderByDesc('entry_date')->orderByDesc('entry_id')->get();
 
         return view('cadet.merits', [
             'merit'   => (int) $entries->where('entry_type', 'Merit')->sum('points'),
             'demerit' => (int) $entries->where('entry_type', 'Demerit')->sum('points'),
             'rows'    => $entries->map(fn ($m) => [
-                Ctx::entryId($m->entry_id), Ctx::date($m->entry_date), $m->entry_type, Ctx::signed($m->entry_type, $m->points), $m->reason, Ctx::loggedBy($m),
+                Ctx::entryId($m->entry_id), Ctx::date($m->entry_date), $m->entry_type, Ctx::signed($m->entry_type, $m->points), $m->reason, Ctx::loggedBy($m), Ctx::sessionLabel($m),
             ])->all(),
         ]);
     }

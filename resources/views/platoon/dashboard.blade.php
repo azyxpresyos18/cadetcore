@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @php
-  // Platoon dashboard data. The backend passes these; nothing is hardcoded here.
+  // Platoon dashboard data. The backend passes these; 
   // $unit : e.g. 'Battalion name · Platoon name'
   // $mine : rows of [entry id, date, cadet, 'Merit'|'Demerit', signed points, reason]
   // $next : null or ['title'=>, 'date'=>, 'time'=>, 'venue'=>]

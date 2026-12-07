@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @php
-  // Cadet records data. The backend passes these; nothing is hardcoded here.
+  // Cadet records data. The backend passes these; 
   // $cadets : rows of [serial no, name, battalion, company, platoon, rank, 'BSIT-3', signed net points, status label, badge css class (b-good|b-warning|b-probation|b-neutral)]
   // $battalions, $companies, $platoons, $statuses : lists of strings for the filter / dialog dropdowns
   $yearLabel = $yearLabel ?? null;

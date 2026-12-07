@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @php
-  // Archived academic years. The backend passes these; nothing is hardcoded here.
+  // Archived academic years. The backend passes these; 
   // $years : ['2025-2026' => ['cadets'=>n,'officers'=>n,'att'=>percent,'merits'=>n,'demerits'=>n,'archived'=>'Y-m-d',
   // 'records'=>[[serial, name, battalion, status, signed net, '95%'], ...]], ...]
   $years = $years ?? [];

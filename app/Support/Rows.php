@@ -35,7 +35,7 @@ class Rows
         ];
     }
 
-    /** Merit/demerit entry, staff layout: [id, date, cadet, battalion, type, signed pts, reason, logged by, audit]. */
+    /** Merit/demerit entry, staff layout: [id, date, cadet, battalion, type, signed pts, reason, logged by, audit, session]. */
     public static function staffEntry(MeritDemeritEntry $m): array
     {
         $logged = Ctx::loggedBy($m);
@@ -49,10 +49,11 @@ class Rows
             $m->reason,
             $logged,
             'Entry '.Ctx::entryId($m->entry_id).' logged by '.$logged.' on '.Ctx::date($m->entry_date).'.',
+            Ctx::sessionLabel($m),
         ];
     }
 
-    /** Platoon layout: [id, date, cadet, type, unsigned pts, reason, logged by]. */
+    /** Platoon layout: [id, date, cadet, type, unsigned pts, reason, logged by, session]. */
     public static function platoonEntry(MeritDemeritEntry $m): array
     {
         return [
@@ -63,6 +64,7 @@ class Rows
             $m->points,
             $m->reason,
             Ctx::loggedBy($m),
+            Ctx::sessionLabel($m),
         ];
     }
 }

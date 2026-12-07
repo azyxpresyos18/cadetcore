@@ -112,6 +112,13 @@ class Ctx
         return 'next academic year';
     }
 
+    /** "Drill Practice · 08 Dec 2026" for the session a merit/demerit was earned in; '-' for older entries without one. */
+    public static function sessionLabel(?MeritDemeritEntry $m): string
+    {
+        $s = $m?->session;
+        return $s ? $s->title.' · '.self::date($s->session_date) : '-';
+    }
+
     /** "Logged by" text for a merit/demerit entry or attendance record. */
     public static function loggedBy($row): string
     {

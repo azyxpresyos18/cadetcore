@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @php
-  // My attendance data. The backend passes these; nothing is hardcoded here.
+  // My attendance data. The backend passes these;
   // $tally : ['present'=>[count, percent], 'late'=>[..], 'excused'=>[..], 'absent'=>[..]]
   // $rows  : rows of ['13 Sep 2026', session title, 'Present'|'Late'|'Excused'|'Absent', time in or '-', remarks]
   $tally = $tally ?? ['present'=>[0,0],'late'=>[0,0],'excused'=>[0,0],'absent'=>[0,0]];

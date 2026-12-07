@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @php
-  // Platoon attendance data. The backend passes these; nothing is hardcoded here.
+  // Platoon attendance data. The backend passes these; 
   // $cadets   : rows of [serial no, name]
   // $sessions : rows of [session id, 'Title · 13 Sep 2026']
   $cadets = $cadets ?? [];

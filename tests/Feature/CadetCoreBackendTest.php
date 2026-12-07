@@ -108,11 +108,12 @@ class CadetCoreBackendTest extends TestCase
 
         $eid = Enrollment::whereHas('cadet', fn ($q) => $q->where('serial_no', 'CDT-0001'))->value('enrollment_id');
         // demerit points come from the server's offense list, not from the browser
-        $this->as('OFF-0004')->postJson('/platoon/merit-demerit', ['enrollment_id' => $eid, 'type' => 'Demerit', 'points' => 99, 'offenses' => ['Late', 'Dirty face'], 'remarks' => 'twice'])
-            ->assertCreated()->assertJsonPath('row.4', 5);
-        $this->as('OFF-0004')->postJson('/platoon/merit-demerit', ['enrollment_id' => $eid, 'type' => 'Merit', 'points' => 8, 'reason' => 'Best in drill'])->assertCreated();
-        $this->as('OFF-0004')->postJson('/platoon/merit-demerit', ['enrollment_id' => $eid, 'type' => 'Merit', 'points' => 8])->assertStatus(422);
-        $this->as('OFF-0004')->postJson('/platoon/merit-demerit', ['enrollment_id' => $eid, 'type' => 'Demerit', 'offenses' => ['Made up offense']])->assertStatus(422);
+        $this->as('OFF-0004')->postJson('/platoon/merit-demerit', ['enrollment_id' => $eid, 'session_id' => $sid, 'type' => 'Demerit', 'points' => 99, 'offenses' => ['Late', 'Dirty face'], 'remarks' => 'twice'])
+            ->assertCreated()->assertJsonPath('row.4', 5)->assertJsonPath('row.7', \App\Models\TrainingSession::find($sid)->title.' · '.\App\Support\Ctx::date(\App\Models\TrainingSession::find($sid)->session_date));
+        $this->as('OFF-0004')->postJson('/platoon/merit-demerit', ['enrollment_id' => $eid, 'session_id' => $sid, 'type' => 'Merit', 'points' => 8, 'reason' => 'Best in drill'])->assertCreated();
+        $this->as('OFF-0004')->postJson('/platoon/merit-demerit', ['enrollment_id' => $eid, 'type' => 'Merit', 'points' => 8, 'reason' => 'No session given'])->assertStatus(422);
+        $this->as('OFF-0004')->postJson('/platoon/merit-demerit', ['enrollment_id' => $eid, 'session_id' => $sid, 'type' => 'Merit', 'points' => 8])->assertStatus(422);
+        $this->as('OFF-0004')->postJson('/platoon/merit-demerit', ['enrollment_id' => $eid, 'session_id' => $sid, 'type' => 'Demerit', 'offenses' => ['Made up offense']])->assertStatus(422);
 
         $this->as('CDT-0001')->get('/cadet/merit-demerit')->assertOk()->assertSee('Best in drill')->assertSee('Late; Dirty face (twice)')->assertSee('+3'); // 8 merit - 5 demerit
         $this->as('CDT-0001')->get('/cadet/attendance')->assertOk()->assertSee('Drill Practice');

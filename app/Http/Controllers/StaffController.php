@@ -47,7 +47,7 @@ class StaffController extends Controller
         $s = Scope::for($r->user());
         $ids = $s->enrollments()->pluck('enrollment_id');
 
-        $entries = MeritDemeritEntry::with(['enrollment.cadet', 'enrollment.platoon.company.battalion', 'loggedBy.cadet'])
+        $entries = MeritDemeritEntry::with(['enrollment.cadet', 'enrollment.platoon.company.battalion', 'loggedBy.cadet', 'session'])
             ->whereIn('enrollment_id', $ids)->orderByDesc('entry_date')->orderByDesc('entry_id')->get()
             ->map(fn ($m) => Rows::staffEntry($m))->all();
 

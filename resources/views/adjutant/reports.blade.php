@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @php
-  // Reports data. The backend passes these; nothing is hardcoded here.
+  // Reports data. The backend passes these; 
   // $bns : rows of [battalion, cadet count, merit count, demerit count]
   // $top / $low : rows of [name, 'Battalion · Platoon', signed net points]
   $yearLabel = $yearLabel ?? null;

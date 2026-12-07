@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @php
-  // Attendance data. The backend passes these; nothing is hardcoded here.
+  // Attendance data. The backend passes these;
   // $rows            : rows of [serial no, cadet, battalion, platoon, 'Present'|'Late'|'Excused'|'Absent', time in or '-', remarks]
   // $sessions        : rows of [session id, 'Title · 13 Sep 2026']   (the page reloads with ?session=<id>)
   // $selectedSession : id of the session being shown, or null

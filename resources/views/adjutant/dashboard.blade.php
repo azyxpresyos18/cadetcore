@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @php
-  // Dashboard data from the backend. The backend passes these; nothing is hardcoded here.
+  // Dashboard data from the backend. The backend passes these; 
   // $recent : rows of [entry id, date, cadet name, battalion, 'Merit'|'Demerit', signed points e.g. '+8', reason, logged by]
   // $bn     : rows of [battalion name, bar width 0-100, '92 cadets']
   // $next   : null or ['title'=>, 'date'=>, 'time'=>'0600H - 1100H', 'venue'=>]

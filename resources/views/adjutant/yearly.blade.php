@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @php
-  // Yearly update data. The backend passes these; nothing is hardcoded here.
+  // Yearly update data. The backend passes these; 
   // $officers : rows of [name, serial no, position, unit]
   // $groups   : rows of ['n'=>count, 'label'=>'Regular Cadet cadets enrolled this year']
   // $nextLabel: e.g. '2027-2028'

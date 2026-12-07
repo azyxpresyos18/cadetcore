@@ -12,11 +12,12 @@ h1,h2,h3,.brand-name{font-family:'Oswald','Segoe UI',sans-serif;letter-spacing:.
 .who small{display:block;font-family:'Space Mono',monospace;font-size:10px;opacity:.7;text-transform:uppercase}
 .who strong{font-size:15px}
 .nav{flex:1;padding:10px 8px;display:flex;flex-direction:column;gap:2px}
-.nav a{display:block;padding:9px 12px;border-radius:5px;color:var(--ink);text-decoration:none;font-weight:600}
+.nav a{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:5px;color:var(--ink);text-decoration:none;font-weight:600}
+.ico{width:20px;height:20px;flex-shrink:0}
 .nav a:hover{background:rgba(0,0,0,.1)}
 .nav a.active{background:var(--olive);color:var(--cream)}
 .signout{padding:12px}
-.signout button{width:100%;background:none;border:0;color:var(--ink);font-weight:700;text-align:left;cursor:pointer;font-size:14px;padding:6px 4px}
+.signout button{width:100%;background:none;border:0;color:var(--ink);font-weight:700;text-align:left;cursor:pointer;font-size:14px;padding:6px 4px;display:flex;align-items:center;gap:12px}
 .main{flex:1;padding:24px 30px;min-width:0}
 .topbar{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;gap:12px;flex-wrap:wrap}
 .topbar h1{font-size:30px;color:var(--gold-l)}
@@ -34,7 +35,7 @@ h1,h2,h3,.brand-name{font-family:'Oswald','Segoe UI',sans-serif;letter-spacing:.
 .card{background:var(--panel);border-radius:8px;padding:16px;margin-bottom:18px}
 .card h3{color:var(--gold-l);font-size:18px;margin-bottom:10px}
 .grid2{display:grid;grid-template-columns:2fr 1fr;gap:18px}
-@media(max-width:900px){.grid2{grid-template-columns:1fr}.sidebar{width:64px}.sidebar .brand-name,.sidebar .who{display:none}.nav a{font-size:0}.nav a::first-letter{font-size:14px}.main{padding:16px}}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}.sidebar{width:64px}.sidebar .brand-name,.sidebar .who{display:none}.nav a,.signout button{justify-content:center;padding-left:0;padding-right:0}.sidebar .lbl{display:none}.main{padding:16px}}
 .tablewrap{overflow-x:auto;border-radius:8px}
 table{width:100%;border-collapse:collapse;font-size:13px}
 th{background:var(--cream);color:var(--ink);text-align:left;padding:10px;font-size:11px;text-transform:uppercase;white-space:nowrap}
